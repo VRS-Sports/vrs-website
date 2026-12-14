@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="cheer">
+<mask id="mask0_0_10" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+<rect id="Bounding box" width="48" height="48" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_10)">
+<path id="cheer_2" d="M16.1 9.45L14.6 5L15.9 4.55L17.4 9L16.1 9.45ZM23.3 7.2V2.8H24.7V7.2H23.3ZM31.9 9.45L30.6 9L32.1 4.55L33.4 5L31.9 9.45ZM42.55 44.75L42.75 43.35L30.15 41.4L28.05 34.65L29.8 30.85L31.55 36.25L32.9 35.8L27.4 18.85L29 17.95L38.4 35.95H42.85V34.55H39.25L29.55 16L25.75 18.2L29.2 28.85L26.55 34.6L29.1 42.65L42.55 44.75ZM5.45 44.75L5.25 43.35L17.85 41.4L19.95 34.65L18.2 30.85L16.45 36.25L15.1 35.8L20.55 18.85L19 17.95L9.6 35.95H5.15V34.55H8.75L18.45 16L22.25 18.2L18.8 28.85L21.45 34.6L18.85 42.65L5.45 44.75Z" fill="#FF00C7"/>
+</g>
+</g>
+</svg>

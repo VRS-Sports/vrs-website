@@ -1,0 +1,630 @@
+/* ==========================================================================
+   VRS – register interest site
+   VOICE  bold, sporty, trustworthy
+   IDEA   a matchday poster that comes alive
+   COLOUR near-black surfaces, white type, VRS pink (#FF00C7) accent
+   TYPE   Saira Semi Condensed (display) + Manrope (body), Google Fonts
+   LAYOUT desktop is a 1392×1024 stage that scales; below 1100px it stacks
+   ========================================================================== */
+
+/* ---------- Tokens (from Figma) ---------- */
+:root {
+  --pink: #ff00c7;          /* BIO Cyan / text-accent */
+  --pink-strong: #d600a7;   /* surface-accent-strong (buttons) */
+  --black: #121212;
+  --page: #222222;          /* BIO Off black */
+  --surface: #141214;       /* bg-surface */
+  --grey: #b0afaf;          /* text-secondary (hero trust strip) */
+  --text-brand: #f7f4f7;    /* text-brand */
+  --text-secondary: #c9c4c9;/* text-secondary (body large) */
+  --divider: #5e5a5e;
+  --f-display: "Saira Semi Condensed", "Arial Narrow", sans-serif;
+  --f-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-md: 14px;
+
+  /* Fluid type scale – min at 375px, Figma size at 1440px, linear in between */
+  --fs-display: clamp(58px, calc(43.56px + 3.85vw), 99px);   /* Display/Hero 99 */
+  --fs-promo:   clamp(15px, calc(10.42px + 1.221vw), 28px);  /* Heading/Promo 28 */
+  --fs-eyebrow: clamp(14px, calc(10.83px + 0.845vw), 23px);  /* Label/Eyebrow 23 */
+  --fs-lead:    clamp(18px, calc(16.24px + 0.47vw), 23px);   /* Trust strip 23 */
+  --fs-body:    clamp(16px, calc(14.94px + 0.282vw), 19px);  /* Body/Default 19 */
+  --fs-nav:     clamp(16px, calc(14.94px + 0.282vw), 19px);  /* Navigation/Link 19 */
+  --fs-small:   clamp(13px, calc(11.59px + 0.376vw), 16px);  /* Body/Small 16 */
+  --fs-caption: clamp(11px, calc(9.24px + 0.47vw), 16px);    /* small text inside the app card */
+  --fs-button:  16px;                                         /* Button/Primary 16 */
+  --fs-countdown: clamp(80px, calc(57.82px + 5.915vw), 143px); /* Display/Countdown 143 */
+  --fs-date:    clamp(36px, calc(28.61px + 1.972vw), 57px);  /* Display/Launch Date 57 */
+  --fs-unit:    clamp(18px, calc(12.72px + 1.408vw), 33px);  /* Label/Countdown Unit 33 */
+  --fs-title:   clamp(44px, calc(30.27px + 3.662vw), 83px);  /* Heading/Section Title Case 83 */
+  --fs-card-title: clamp(32px, calc(28.13px + 1.033vw), 43px); /* phone card title 43 */
+
+  /* Spacing */
+  --space-section: clamp(72px, calc(51.58px + 5.446vw), 130px); /* 130px between sections at 1440 */
+  --space-card: clamp(24px, calc(11.32px + 3.38vw), 60px);        /* 60px between stacked cards at 1440 */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--page); scroll-behavior: smooth; }
+body { margin: 0; padding-top: 16px; background: transparent; /* page colour lives on html so the shared background layer can sit behind content */ color: #fff; font-family: var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+p, h1 { margin: 0; }
+.trim { text-box: trim-both cap alphabetic; }
+.wrap { width: min(100% - 48px, 1600px); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 6px; }
+.motion [data-intro] { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Button (Figma "Button": pressed = scale .97 + white 6% overlay, 150ms) ---------- */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 48px; padding: 0 24px; border-radius: var(--radius-md);
+  background: var(--pink-strong); color: #fff;
+  font: 600 var(--fs-button)/1.5 var(--f-body); white-space: nowrap;
+  transition: transform .15s ease, box-shadow .3s ease;
+}
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; opacity: 0; transition: opacity .15s ease; }
+.btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.32) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: sheen 6s 3s infinite var(--ease-out);
+}
+.btn:hover { box-shadow: 0 12px 32px -10px rgba(255, 0, 199, .7); }
+.btn:hover::before, .btn:active::before { opacity: .06; }
+.btn:active { transform: scale(.97); }
+@keyframes sheen { 0%, 72% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+/* ---------- Nav ---------- */
+.site-nav { position: sticky; top: 0; z-index: 50; padding: 16px 0; transition: transform .5s var(--ease-out), background-color .3s ease, backdrop-filter .3s ease; }
+.site-nav.is-scrolled { background-color: rgba(20, 18, 20, .72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.site-nav.is-hidden { transform: translateY(-100%); }
+.nav { position: relative; display: flex; align-items: center; justify-content: space-between; height: 48px; padding-inline: 32px; }
+.logo { display: flex; align-items: center; gap: 2px; }
+.logo img:first-child { width: 44px; height: 35px; }
+.logo img:last-child { width: 108px; height: 16.43px; }
+.nav-right { display: flex; align-items: center; gap: clamp(24px, 2.8vw, 40px); }
+.nav-links { display: flex; align-items: center; gap: clamp(24px, 2.8vw, 40px); }
+.nav-links a { position: relative; font: 500 var(--fs-nav)/1.474 var(--f-body); letter-spacing: -.01em; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--pink); transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease-out); }
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-toggle { display: none; }
+
+@media (max-width: 1099px) {
+  .nav { padding-inline: 4px; }
+  .nav-right { gap: 10px; }
+  .nav-cta { height: 44px; padding: 0 18px; }
+  .nav-toggle {
+    display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; padding: 0;
+    border: 1px solid rgba(255,255,255,.14); border-radius: 12px; background: rgba(255,255,255,.04); cursor: pointer;
+  }
+  .nav-toggle span { display: block; width: 18px; height: 2px; border-radius: 2px; background: #fff; transition: transform .3s var(--ease-out); }
+  .nav.open .nav-toggle span:first-child { transform: translateY(4px) rotate(45deg); }
+  .nav.open .nav-toggle span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .nav-links {
+    position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 2px; padding: 10px;
+    background: rgba(20, 18, 20, .97); border: 1px solid rgba(255,255,255,.08); border-radius: 22px;
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,.8);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .3s ease, transform .4s var(--ease-out), visibility 0s .4s;
+  }
+  .nav.open .nav-links { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .4s var(--ease-out); }
+  .nav-links a { padding: 12px 14px; border-radius: 12px; }
+  .nav-links a::after { display: none; }
+  .nav-links a:hover { background: rgba(255,255,255,.05); }
+}
+@media (max-width: 360px) { .logo img:last-child { display: none; } }
+
+/* ==========================================================================
+   HERO
+   Desktop: every measurement is Figma px × --px, so the 1392×1024 frame
+   scales exactly with the viewport. Mobile/tablet: stacked layout below.
+   ========================================================================== */
+.hero-shell { container-type: inline-size; margin-top: 16px; }
+.hero {
+  --px: calc(100cqw / 1392);
+  position: relative; overflow: hidden; isolation: isolate;
+  aspect-ratio: 1392 / 1024;
+  border-radius: calc(38 * var(--px));
+  background: var(--surface);
+}
+/* Figma "Card stroke gradient" (hero + promo cards): inside stroke = pink 9% + white→clear highlight (overlay).
+   Highlight starts top-left (155.8deg) and fades out ~52% along; JS swings --stroke-angle
+   towards the cursor and lifts --stroke-hi while hovering. */
+.stroke-card::after {
+  content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(var(--stroke-angle, 155.8deg),
+    rgba(255, 90, 220, var(--stroke-hi, .38)) 0%,
+    rgba(255, 0, 199, .15) 52%,
+    rgba(255, 0, 199, .12) 100%);
+  /* 3 mask layers: conic "trim path" (--trace, 0→360deg draws the line on) ∩ (ring = full box xor content box) */
+  -webkit-mask: conic-gradient(from 300deg, #000 var(--trace, 360deg), transparent 0), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: source-in, xor;
+          mask: conic-gradient(from 300deg, #000 var(--trace, 360deg), transparent 0), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: intersect, exclude;
+}
+.layer { position: absolute; }
+.depth { width: 100%; height: 100%; }
+.stage { position: absolute; inset: 0; }
+
+/* Background (flattened export of the Figma colour-dodge stack) */
+.l-bg { inset: 0; z-index: -1; }
+.hero-bg { width: 100%; height: 100%; overflow: hidden; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
+
+/* Player */
+.l-photo { left: calc(320 * var(--px)); top: calc(20 * var(--px)); width: calc(783 * var(--px)); height: calc(1218 * var(--px)); }
+.photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.l-fade { left: 0; right: 0; bottom: 0; height: calc(487 * var(--px)); background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.4)); pointer-events: none; }
+
+/* Copy */
+.l-copy { left: calc(82 * var(--px)); top: calc(152 * var(--px)); width: max(calc(480 * var(--px)), calc(var(--fs-display) * 4.85)); /* 480 = 99 × 4.85: keeps each headline line on one row */ display: flex; flex-direction: column; align-items: flex-start; gap: calc(40 * var(--px)); z-index: 3; }
+.copy-stack { display: flex; flex-direction: column; gap: calc(32px - var(--fs-display) * .0755); } /* visible headline → body gap: 32px (subtracts the space below the headline's baseline) */
+.eh { display: flex; flex-direction: column; gap: calc(24px - var(--fs-display) * .0755); } /* visible eyebrow → headline gap: 24px */
+.eyebrow { font: 400 var(--fs-eyebrow)/1.217 var(--f-display); text-transform: uppercase; white-space: nowrap; }
+/* Fade-in sweep: a soft edge moves left → right (--reveal animated by GSAP; fully visible by default).
+   Used on eyebrows and the app card title. */
+.eyebrow, .reveal { -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--reveal, 130%) - 30%), transparent var(--reveal, 130%)); mask-image: linear-gradient(90deg, #000 calc(var(--reveal, 130%) - 30%), transparent var(--reveal, 130%)); }
+.headline { font: 600 var(--fs-display)/.848 var(--f-display); letter-spacing: -.03em; text-transform: uppercase; }
+.headline .line, .p-title .line, .c-title .line, .w-title .line { display: block; overflow: hidden; padding-block: .07em; margin-block: -.07em; }
+.headline .line > span, .p-title .line > span, .c-title .line > span, .w-title .line > span { display: block; white-space: nowrap; }
+.headline .accent { color: var(--pink); }
+.lede { font: 400 var(--fs-body)/1.474 var(--f-body); }
+.hero-cta { width: calc(441 * var(--px)); min-width: 260px; height: max(48px, calc(48 * var(--px))); }
+
+/* Trust strip */
+.l-trust { left: calc(82 * var(--px)); top: calc(856 * var(--px)); display: flex; align-items: center; gap: calc(8 * var(--px)); padding-block: 8px; z-index: 3; }
+.trust-icon { position: relative; flex: none; width: max(44px, calc(60 * var(--px))); aspect-ratio: 1; }
+.trust-icon img { width: 100%; height: 100%; }
+.trust-icon::after { content: ""; position: absolute; inset: 22%; border-radius: 40%; border: 2px solid #3ddc84; opacity: 0; animation: ring 3.2s 2.4s infinite ease-out; }
+@keyframes ring { 0% { transform: scale(.7); opacity: .55; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+.trust-text { color: var(--grey); font: 400 var(--fs-small)/1.5 var(--f-body); }
+.trust-text span { display: block; }
+.trust-text strong { display: block; color: #fff; font-weight: 500; font-size: var(--fs-lead); line-height: 1.39; }
+
+/* Vertical wordmark */
+.l-wordmark { left: calc(1242 * var(--px)); top: calc(91 * var(--px)); width: calc(98.75 * var(--px)); height: calc(649.3 * var(--px)); --wm: var(--px); }
+.l-wordmark .depth { position: relative; }
+.wordmark { position: absolute; left: 50%; top: 50%; width: calc(649.3 * var(--wm)); height: calc(98.75 * var(--wm)); max-width: none; transform: translate(-50%, -50%) rotate(-90deg); overflow: visible; }
+
+/* App teaser – internal coords in Figma px × --tp */
+.l-teaser { --tp: var(--px); left: calc(816 * var(--px)); top: calc(365 * var(--px)); width: calc(365 * var(--tp)); height: calc(564 * var(--tp)); z-index: 2; }
+.teaser { position: relative; width: 100%; height: 100%; }
+.card { position: absolute; inset: 0; width: 100%; height: 100%; }
+.teaser-text { position: absolute; left: calc(59 * var(--tp)); top: calc(29 * var(--tp)); width: calc(198 * var(--tp)); display: flex; flex-direction: column; gap: calc(16 * var(--tp)); }
+.teaser-title { font: 500 var(--fs-promo)/1.143 var(--f-display); letter-spacing: -.005em; text-transform: uppercase; }
+.teaser-title .reveal { display: block; width: max-content; }
+.teaser-sub { font: 400 var(--fs-caption)/1.5 var(--f-body); white-space: nowrap; }
+.teaser-phone { position: absolute; left: calc(59 * var(--tp)); top: calc(147 * var(--tp)); width: calc(252 * var(--tp)); height: calc(416 * var(--tp)); }
+.teaser-phone img { width: 100%; height: 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+
+/* ---------- Tablet & mobile: stacked ---------- */
+@media (max-width: 1099px) {
+  .wrap { width: min(100% - 24px, 1600px); }
+  .hero {
+    --m: min(100cqw / 430, 1.3px);
+    aspect-ratio: auto; display: flex; flex-direction: column;
+    border-radius: 28px;
+  }
+  .l-copy { position: relative; left: auto; top: auto; width: auto; max-width: 660px; padding: 40px 24px 0; gap: 28px; }
+  .lede { line-height: 1.55; max-width: 54ch; }
+  .hero-cta { width: 100%; max-width: 441px; min-width: 0; height: 52px; }
+
+  .stage { position: relative; inset: auto; order: 2; flex: none; width: calc(430 * var(--m)); height: calc(560 * var(--m)); margin: 8px auto 0; }
+  .l-photo { left: calc(-6 * var(--m)); top: 0; width: calc(380 * var(--m)); height: calc(591 * var(--m)); }
+  .l-fade { height: 50%; }
+  .l-teaser { --tp: calc(var(--m) * .56); left: calc(222 * var(--m)); top: calc(192 * var(--m)); }
+  .l-wordmark { --wm: calc(var(--m) * .38); left: auto; right: calc(14 * var(--m)); top: calc(8 * var(--m)); width: calc(98.75 * var(--wm)); height: calc(649.3 * var(--wm)); }
+
+  .l-trust { position: relative; left: auto; top: auto; order: 3; margin-top: calc(-36 * var(--m)); padding: 8px 24px 28px; gap: 8px; }
+  .trust-icon { width: 44px; }
+  .trust-text strong { line-height: 1.35; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .l-copy { padding: 56px 48px 0; }
+  .l-trust { padding: 8px 48px 40px; }
+}
+
+/* ==========================================================================
+   COUNTDOWN  (Figma: Countdown 51:2343)
+   130px above/below; timer stack gap 48; timer → date gap 44; date stack gap 26
+   ========================================================================== */
+.countdown { display: flex; flex-direction: column; align-items: center; gap: 44px; padding-block: var(--space-section); text-align: center; }
+.cd-timer { display: flex; flex-direction: column; align-items: center; gap: 48px; width: 100%; }
+.cd-eyebrow, .cd-date-label { color: var(--text-brand); }
+.cd-row { display: flex; align-items: stretch; justify-content: center; gap: clamp(20px, 3.8vw, 55px); }
+.cd-unit { display: flex; flex-direction: column; align-items: center; gap: 19px; }
+.cd-mask { display: block; overflow: hidden; padding-block: .08em; margin-block: -.08em; }
+.cd-mask > span { display: block; }
+.cd-num {
+  font: 800 var(--fs-countdown)/1 var(--f-display); letter-spacing: -.005em; color: var(--pink);
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+/* Hours / mins / secs: each digit sits in a fixed slot (--digit-w = widest digit, measured in JS),
+   so those columns never change width. Days has no slots and hugs its number. */
+.cd-num .d { display: inline-block; width: var(--digit-w, .62em); text-align: center; }
+.cd-label { font: 300 var(--fs-unit)/1.09 var(--f-display); text-transform: uppercase; color: #fff; }
+.cd-divider { flex: none; width: 1px; background: var(--divider); }
+.cd-body { max-width: 610px; font: 400 var(--fs-lead)/1.391 var(--f-body); color: var(--text-secondary); }
+.cd-date { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.cd-date-value { font: 800 var(--fs-date)/1.05 var(--f-display); color: var(--pink); text-transform: uppercase; }
+.cd-date-value .cd-mask > span { text-box: trim-both cap alphabetic; }
+
+/* Phones: 2 × 2 grid, dividers become a cross */
+@media (max-width: 759px) {
+  .cd-timer { gap: 36px; }
+  .countdown { gap: 36px; }
+  .cd-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 0; width: 100%; max-width: 420px; position: relative; }
+  .cd-divider { display: none; }
+  .cd-row::before, .cd-row::after { content: ""; position: absolute; background: var(--divider); }
+  .cd-row::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+  .cd-row::after { top: 50%; left: 0; right: 0; height: 1px; }
+  .cd-unit { gap: 14px; padding-block: 4px; }
+  .cd-date { gap: 18px; }
+}
+.motion .countdown [data-cd] { visibility: hidden; }
+
+/* ==========================================================================
+   PROMO – Football round the corner  (Figma: 51:2066, 1392 × 817)
+   Desktop uses Figma px × --px like the hero; below 1100px it stacks.
+   ========================================================================== */
+.promo-shell { container-type: inline-size; margin-bottom: var(--space-card); }
+.promo {
+  --px: calc(100cqw / 1392);
+  position: relative; overflow: hidden; isolation: isolate;
+  aspect-ratio: 1392 / 817;
+  border-radius: calc(38 * var(--px));
+  background: #121012; /* bg-screen */
+}
+/* Map: Figma overlay blend; revealed by a soft left → right sweep (--reveal) */
+.p-map {
+  position: absolute; left: calc(-57 * var(--px)); top: 0; width: calc(1643 * var(--px)); height: calc(877 * var(--px));
+  mix-blend-mode: overlay;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--reveal, 140%) - 40%), transparent var(--reveal, 140%));
+          mask-image: linear-gradient(90deg, #000 calc(var(--reveal, 140%) - 40%), transparent var(--reveal, 140%));
+}
+.p-map img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.p-stage { position: absolute; inset: 0; }
+.p-phone { position: absolute; left: calc(207 * var(--px)); top: calc(163 * var(--px)); width: calc(352 * var(--px)); }
+.p-phone img { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+.p-pin { position: absolute; width: calc(81 * var(--px)); height: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+.p-pin-1 { left: calc(898 * var(--px)); top: calc(85 * var(--px)); }
+.p-pin-2 { left: calc(591 * var(--px)); top: calc(238 * var(--px)); }
+.p-pin-3 { left: calc(1066 * var(--px)); top: calc(642 * var(--px)); }
+
+.p-copy { position: absolute; left: calc(708 * var(--px)); top: calc(290 * var(--px)); width: max(calc(560 * var(--px)), calc(var(--fs-title) * 6.75)); z-index: 2; }
+.p-stack { display: flex; flex-direction: column; gap: calc(32px - var(--fs-title) * .1566); } /* visible headline → body gap: 32px */
+.p-eh { display: flex; flex-direction: column; gap: calc(24px - var(--fs-title) * .1566); } /* visible eyebrow → headline gap: 24px (subtracts the headline's built-in space above its capitals) */
+.p-eyebrow { color: var(--pink); }
+.p-title { margin: 0; font: 600 var(--fs-title)/1.012 var(--f-display); letter-spacing: -.03em; text-transform: capitalize; }
+.p-body { font: 400 var(--fs-lead)/1.391 var(--f-body); color: var(--text-secondary); }
+
+@media (max-width: 1099px) {
+  .promo {
+    --m: min(100cqw / 430, 1.3px);
+    aspect-ratio: auto; display: flex; flex-direction: column; border-radius: 28px;
+  }
+  .p-map { left: 0; top: 0; width: 100%; height: 100%; }
+  .p-copy { position: relative; left: auto; top: auto; width: auto; max-width: 660px; padding: 40px 24px 0; order: 1; }
+  .p-stage { position: relative; inset: auto; order: 2; flex: none; width: calc(430 * var(--m)); height: calc(500 * var(--m)); margin: 24px auto 0; }
+  .p-phone { left: calc(56 * var(--m)); top: calc(95 * var(--m)); width: calc(218 * var(--m)); }
+  .p-pin { width: calc(54 * var(--m)); }
+  .p-pin-1 { left: calc(306 * var(--m)); top: calc(36 * var(--m)); }
+  .p-pin-2 { left: calc(14 * var(--m)); top: calc(14 * var(--m)); }
+  .p-pin-3 { left: calc(330 * var(--m)); top: calc(300 * var(--m)); }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .p-copy { padding: 56px 48px 0; }
+}
+.motion .promo [data-pr] { visibility: hidden; }
+/* Panels start as page grey with no border, until their intro draws them in.
+   Headlines are pre-hidden here too, so nothing can show before the animation library loads. */
+.motion .promo, .motion .checked { background-color: var(--page); --trace: 0deg; }
+.motion .p-title .line > span, .motion .c-title .line > span, .motion .w-title .line > span, .motion .l2-title .line > span, .motion .pc-title .line > span, .motion .f-title .line > span, .motion .jp-title .line > span, .motion .bring-num, .motion .headline .line > span { transform: translateY(115%); }
+.motion .p-eyebrow, .motion .c-eyebrow, .motion .w-eyebrow, .motion .l2-eyebrow, .motion .pc-eyebrow, .motion .f-eyebrow, .motion .jp-eyebrow { --reveal: 0%; }
+
+/* ==========================================================================
+   CHECKED. THEN CHECKED AGAIN.  (Figma: 51:2200, 1392 × 817)
+   Same card system as the promo: Figma px × --px on desktop, stacked below 1100px.
+   ========================================================================== */
+.checked-shell { container-type: inline-size; margin-bottom: var(--space-section); }
+.checked {
+  --px: calc(100cqw / 1392);
+  position: relative; overflow: hidden; isolation: isolate;
+  aspect-ratio: 1392 / 817;
+  border-radius: calc(38 * var(--px));
+  background: #121012;
+}
+/* Background photo: revealed by a soft left → right sweep (--reveal) */
+.c-bg {
+  position: absolute; inset: 0; /* export is already cropped to the panel */
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--reveal, 140%) - 40%), transparent var(--reveal, 140%));
+          mask-image: linear-gradient(90deg, #000 calc(var(--reveal, 140%) - 40%), transparent var(--reveal, 140%));
+}
+.c-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.c-stage { position: absolute; inset: 0; }
+/* Coloured cut-out of the coach and player */
+.c-fg { position: absolute; left: calc(139 * var(--px)); top: calc(-57 * var(--px)); width: calc(1105 * var(--px)); height: calc(787 * var(--px)); }
+.c-fg img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.c-copy { position: absolute; left: calc(118 * var(--px)); bottom: max(calc(84 * var(--px)), 44px); /* bottom-anchored so narrow desktops keep a margin */ width: max(calc(561 * var(--px)), calc(var(--fs-title) * 6.76)); z-index: 2; }
+.c-eh { gap: calc(24px - var(--fs-title) * .1566); }
+.c-eyebrow { color: var(--pink); }
+.c-title { text-transform: none; }
+
+@media (max-width: 1099px) {
+  .checked { --m: min(100cqw / 430, 1.3px); aspect-ratio: auto; display: flex; flex-direction: column; border-radius: 28px; }
+  .c-copy { position: relative; left: auto; top: auto; bottom: auto; width: auto; max-width: 660px; padding: 40px 24px 0; order: 1; }
+  /* stacked layout: the B/W photo can't line up with the cut-out, so only the cut-out shows */
+  .c-bg { display: none; }
+  .c-stage { position: relative; inset: auto; order: 2; flex: none; width: calc(430 * var(--m)); height: calc(460 * var(--m)); margin: 8px auto 0; overflow: hidden; }
+  .c-fg { left: calc(-370 * var(--m)); top: auto; bottom: 0; width: calc(774 * var(--m)); height: calc(551 * var(--m)); }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .c-copy { padding: 56px 48px 0; }
+}
+.motion .checked [data-ck] { visibility: hidden; }
+
+/* ==========================================================================
+   THIS WEEK – They'll know the plan  (Figma: 122:945)
+   Heading (centred) → session card (stroke card) with two chat bubbles.
+   Desktop ≥ 800px: bubbles float off the card's corners as in Figma;
+   below 800px they stack chat-style above and below the card.
+   ========================================================================== */
+.week { position: relative; overflow-x: clip; /* keeps the wide background from widening the page */ padding-bottom: calc(57px + var(--space-section) + 14px); /* Ava overhang 57 + 144 to next section at 1440 */ }
+/* Shared background: Figma frame starts 1471px above the "Why they'll love it" section at 1440 */
+.band { position: absolute; z-index: -1; left: 50%; top: calc(max(100vw, 1000px) * -1.0215); width: max(100vw, 1000px); transform: translateX(-50%); pointer-events: none; }
+.band img { width: 100%; height: auto; }
+
+.week-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.w-eyebrow { color: var(--pink); }
+.w-title { margin: calc(24px - var(--fs-title) * .1566) 0 0; font: 600 var(--fs-title)/1.012 var(--f-display); letter-spacing: -.03em; }
+.w-body { max-width: 611px; margin-top: calc(32px - var(--fs-title) * .1566); /* visible gap: 32px */ font: 400 var(--fs-body)/1.474 var(--f-body); color: var(--text-secondary); text-wrap: balance; }
+.w-body span { display: block; }
+/* Phones: size the headline so its longer line ("They’ll know the plan.", 8.4em wide) spans the screen with 16px margins */
+@media (max-width: 599px) { .w-title { font-size: min(calc((100vw - 32px) / 8.4), 52px); } } /* capped at 52px so it meets the tablet size smoothly */
+
+/* Stage: card centred, bubbles positioned off its corners (Figma offsets at 1440) */
+.week-stage { margin-top: calc(39px + max(0px, (1280px - 100vw) * .2)); }
+.week-cluster { position: relative; width: min(100%, 763px); margin-inline: auto; translate: 4px 0; }
+
+.w-card {
+  position: relative; z-index: 1; /* contains the stroke so bubbles sit above it */ display: flex; align-items: center; gap: 31px;
+  min-height: 237px; padding: 16px 32px 16px 11px;
+  border-radius: 24px; background: rgba(0, 0, 0, .4);
+}
+.w-photo { flex: none; width: 251px; height: 205px; border-radius: 16px; border: 1px solid #fff; object-fit: cover; object-position: 50% 44%; }
+.w-content { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.w-msg { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.w-note { font: 400 16px/1.5 var(--f-body); color: #fff; }
+.w-note b { font-weight: 700; }
+.w-stats { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; }
+.w-stats li { display: flex; align-items: center; gap: 6px; font: 400 14px/20px var(--f-body); color: var(--text-secondary); white-space: nowrap; }
+.w-stats img { width: 20px; height: 20px; }
+
+/* Name pill (Label/Message) */
+.pill { display: inline-flex; align-items: center; gap: 9px; padding: 4px 12px 4px 4px; border-radius: 100px; border: 2px solid; font: 400 16px/24px var(--f-display); letter-spacing: -.005em; white-space: nowrap; }
+.pill img { width: 27px; height: 27px; border-radius: 50%; }
+.pill-status { margin-left: -3px; color: #34c759; }
+.pill-dark { border-color: #5e5a5e; color: #fff; }
+.pill-light { border-color: #fff; color: #000; }
+
+/* Chat bubbles: Figma bubble shape (#EEE, tail bottom-left) + stacked shadow */
+.bubble {
+  position: absolute; z-index: 2; width: 256px; height: 174px; padding: 25px 0 0 32px;
+  background: url(../assets/bubble.svg) no-repeat 0 0 / 256px 174px;
+  filter: drop-shadow(0 4px 4px rgba(0,0,0,.49)) drop-shadow(0 14px 7px rgba(0,0,0,.43)) drop-shadow(0 33px 10px rgba(0,0,0,.25));
+}
+.bubble-text { position: relative; width: 199px; height: 56px; margin-top: 13px; font: 400 19px/28px var(--f-body); color: #000; }
+/* Fred: left 120 / top 3885 vs card left 343 / top 3972 → (-223, -87); clamped 16px inside the viewport */
+.bubble-fred { left: max(-223px, calc(16px - (100vw - 763px) / 2)); top: -87px; }
+/* Ava: left 1002 / top 4091 → (+659, +119); clamped 16px inside the viewport */
+.bubble-ava { left: min(659px, calc((100vw - 763px) / 2 + 763px - 16px - 256px)); top: 119px; }
+
+/* Typing: each character is pre-laid-out (no reflow) and fades in; dots show before typing */
+.bubble-text .ch { opacity: 0; }
+.bubble-text .wd { white-space: nowrap; }
+.typing { position: absolute; left: 0; top: 4px; display: none; gap: 5px; padding: 8px 12px; border-radius: 999px; background: #dcdcdc; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: #6b6b6b; animation: typing 1s infinite ease-in-out; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+.bubble.is-typing .typing { display: inline-flex; }
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+@media (max-width: 799px) {
+  .week { padding-bottom: var(--space-section); }
+  .week-stage { margin-top: 36px; }
+  .week-cluster { display: flex; flex-direction: column; translate: none; }
+  .w-card { order: 2; flex-direction: column; align-items: stretch; gap: 20px; padding: 12px 12px 30px; }
+  .w-photo { width: 100%; height: auto; aspect-ratio: 251 / 205; }
+  .w-content { padding-inline: 8px; }
+  .br-wide { display: none; }
+  .bubble { position: relative; left: auto; top: auto; }
+  .bubble-fred { order: 1; align-self: flex-start; margin: 0 0 -26px -4px; }
+  .bubble-ava { order: 3; align-self: flex-end; margin: -12px -4px 0 0; }
+}
+.motion .week [data-wk], .motion .week [data-wkc], .motion .week [data-wkb] { visibility: hidden; }
+.motion .w-card { background-color: transparent; --trace: 0deg; }
+
+/* ==========================================================================
+   WHY THEY'LL LOVE IT  (Figma: 65:742) – centred heading + 4 feature columns
+   Heading → features 44px; columns 274px, 34px apart; icon → title 14, title → copy 14
+   ========================================================================== */
+.love { position: relative; overflow-x: clip; padding-bottom: calc(var(--space-section) * 1.54); /* 200px to the phone cards at 1440 */ }
+.love-inner { display: flex; flex-direction: column; align-items: center; gap: calc(44px - var(--fs-title) * .1566); /* 44px from the headline baseline */ }
+.love-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.l2-eyebrow { color: var(--pink); }
+.l2-title { margin: calc(24px - var(--fs-title) * .1566) 0 0; font: 600 var(--fs-title)/1.012 var(--f-display); letter-spacing: -.03em; }
+/* the two halves sit on one line when there's room and wrap into two on narrow screens */
+.l2-title .line { display: inline-block; overflow: hidden; padding-block: .07em; margin-block: -.07em; vertical-align: top; }
+.l2-title .line > span { display: block; white-space: nowrap; }
+
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 274px)); justify-content: center; gap: 40px 34px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.feature { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.feature img { width: 48px; height: 48px; }
+.feature h3 { margin: 0; font: 700 var(--fs-lead)/1.391 var(--f-body); color: #fff; }
+.feature p { font: 400 16px/1.5 var(--f-body); color: var(--text-secondary); }
+@media (max-width: 1099px) { .features { grid-template-columns: repeat(2, minmax(0, 320px)); gap: 44px 40px; } }
+@media (max-width: 559px)  { .features { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+.motion .love [data-lv], .motion .love [data-lvf] { visibility: hidden; }
+
+/* ==========================================================================
+   ON THE DAY / AFTER – phone cards  (Figma: 65:871, 65:982 – 561 × 622 each, 32px apart)
+   Card #141414, 16px corners, gradient stroke. Phone 252 × 337 at top 44, fade over its bottom 108px;
+   copy 34px in, 48px below the phone.
+   ========================================================================== */
+.pcards { display: grid; grid-template-columns: repeat(2, minmax(0, 561px)); justify-content: center; gap: 32px; padding-bottom: var(--space-section); }
+.pcard { position: relative; display: flex; flex-direction: column; min-height: 622px; padding: 44px 34px 32px; /* bottom trimmed so our 24/32 text spacing keeps the 622px card height */ border-radius: 16px; background: #141414; }
+.pc-device { position: relative; align-self: center; width: 252px; height: 337px; }
+.pc-device img { width: 100%; height: 100%; }
+.pc-fade { position: absolute; left: 50%; bottom: 0; width: 339px; height: 108px; translate: -50% 0; background: linear-gradient(0deg, #141414, rgba(20,20,20,0)); }
+.pc-copy { margin-top: 48px; max-width: 493px; }
+.pc-eyebrow { color: var(--pink); }
+.pc-title { margin: calc(24px - var(--fs-card-title) * .1566) 0 0; font: 600 var(--fs-card-title)/1.012 var(--f-display); letter-spacing: -.03em; text-transform: capitalize; }
+.pc-title .line { display: inline-block; overflow: hidden; padding-block: .07em; margin-block: -.07em; vertical-align: top; }
+.pc-title .line > span { display: block; white-space: nowrap; }
+.pc-body { max-width: 443px; margin-top: calc(32px - var(--fs-card-title) * .1566); font: 400 16px/1.5 var(--f-body); color: #fff; }
+@media (max-width: 799px) {
+  .pcards { grid-template-columns: minmax(0, 561px); gap: 24px; }
+  .pcard { min-height: 0; padding: 36px 24px 36px; }
+  .pc-copy { margin-top: 36px; }
+}
+.motion .pcards [data-pc] { visibility: hidden; }
+.motion .pcard { background-color: transparent; --trace: 0deg; }
+
+/* ==========================================================================
+   FINAL CALL TO ACTION  (Figma: 143:1485 – centred, 849px wide)
+   Eyebrow → headline 24 · headline → body 32 (site rules) · body → button 29 (Figma)
+   ========================================================================== */
+.final { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: calc(var(--space-section) + 60px); /* ≈190px to the footer at 1440 */ }
+.f-eyebrow { width: max-content; font: 400 var(--fs-body)/1.474 var(--f-body); text-transform: uppercase; color: var(--pink); } /* Figma uses Manrope 19 here */
+.f-title { margin: calc(24px - var(--fs-title) * .1566) 0 0; font: 600 var(--fs-title)/1.012 var(--f-display); letter-spacing: -.03em; text-transform: capitalize; }
+.f-title .line { display: block; overflow: hidden; padding-block: .07em; margin-block: -.07em; }
+.f-title .line > span { display: block; white-space: nowrap; }
+/* Phones: longer line ("Coaching You Can Trust.", 9.04em) spans the screen with 16px margins; capped to meet the tablet size */
+@media (max-width: 599px) { .f-title { font-size: min(calc((100vw - 32px) / 9.04), 52px); } }
+.f-body { max-width: 849px; margin-top: calc(32px - var(--fs-title) * .1566); font: 400 var(--fs-body)/1.474 var(--f-body); color: #edeaed; text-wrap: balance; }
+.f-cta { width: min(441px, 100%); margin-top: 29px; }
+.motion .final [data-fn] { visibility: hidden; }
+
+/* ==========================================================================
+   FOOTER  (Figma: 143:1669) – full-width black bar, logo centred, 32px top / 35px bottom
+   ========================================================================== */
+.site-footer { display: flex; justify-content: center; padding: 32px 24px 35px; background: #000; }
+.footer-logo { transition: opacity .2s ease; }
+.footer-logo:hover { opacity: .8; }
+.motion .site-footer [data-ft] { visibility: hidden; }
+
+/* ==========================================================================
+   SIGN-UP PAGE (join.html – Figma 143:1846). Black page; sections 130px apart.
+   Same type tokens and spacing rules: eyebrow → headline 24 · headline → body 32.
+   ========================================================================== */
+html.page-join { --page: #000; }
+.jp-section { padding-top: var(--space-section); }
+.jp-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.jp-eyebrow { color: var(--pink); }
+.jp-title { margin: calc(24px - var(--fs-title) * .1566) 0 0; font: 600 var(--fs-title)/1.012 var(--f-display); letter-spacing: -.03em; }
+.jform-head .jp-title, .jform-done .jp-title { margin-top: 0; }
+.jp-title .line { display: inline-block; overflow: hidden; padding-block: .07em; margin-block: -.07em; vertical-align: top; }
+.jp-title .line > span { display: block; white-space: nowrap; }
+.jp-lead { max-width: 720px; margin-top: calc(32px - var(--fs-title) * .1566); font: 400 var(--fs-lead)/1.391 var(--f-body); color: var(--text-secondary); text-wrap: balance; }
+.jp-sub { margin-top: calc(32px - var(--fs-title) * .1566); font: 400 var(--fs-body)/1.474 var(--f-body); color: var(--text-secondary); }
+
+/* Here's the plan: 5 steps + a track with a dot under each step */
+.plan { max-width: 1168px; }
+.plan-steps { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 34px; margin: calc(64px - var(--fs-title) * .1566) 0 0; padding: 0; list-style: none; }
+.step { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.step-when { font: 400 var(--fs-eyebrow)/1.217 var(--f-display); text-transform: uppercase; color: var(--text-brand); }
+.is-now .step-when { color: var(--pink); }
+.step-title { margin: 0; font: 700 var(--fs-lead)/1.391 var(--f-body); color: #fff; }
+.step-body { font: 400 16px/1.5 var(--f-body); color: var(--text-secondary); }
+.step-dot { position: absolute; left: 0; top: calc(100% + 64px - 5px); width: 12px; height: 12px; border-radius: 50%; background: #000; border: 2px solid #fff; z-index: 1; }
+.is-now .step-dot { background: var(--pink); border-color: var(--pink); }
+.plan-track { position: relative; height: 2px; margin-top: 64px; background: #2a262a; }
+.plan-track-line { position: absolute; inset: 0; background: linear-gradient(90deg, var(--pink) 0 6px, #4a454a 6px); transform-origin: left; }
+@media (max-width: 899px) {
+  /* vertical timeline */
+  .plan-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-left: 34px; margin-top: 44px; }
+  .plan-steps::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: #2a262a; }
+  .step-dot { left: -34px; top: 3px; }
+  .plan-track { display: none; }
+}
+
+/* Get in before everyone else + Bring 3 families card */
+.early { display: flex; flex-direction: column; align-items: center; }
+.bring {
+  position: relative; display: flex; align-items: center; gap: 24px;
+  width: min(485px, 100%); margin-top: 44px; padding: 32px; border-radius: 16px; background: #141214;
+}
+.bring-num-mask { flex: none; overflow: hidden; padding-block: .04em; margin-block: -.04em; }
+.bring-num { display: block; font: 800 clamp(96px, calc(77.5px + 4.58vw), 143px)/.8 var(--f-display); color: var(--pink); letter-spacing: -.005em; }
+.bring-text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.bring-label { font: 400 var(--fs-eyebrow)/1.217 var(--f-display); text-transform: uppercase; color: var(--text-brand); }
+.bring-body { font: 400 16px/1.5 var(--f-body); color: #fff; }
+@media (max-width: 479px) { .bring { padding: 24px; gap: 18px; } }
+
+/* Good questions */
+.faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 480px)); justify-content: center; gap: 44px 34px; margin: calc(44px - var(--fs-title) * .1566) 0 0; }
+.faq-item dt { font: 700 var(--fs-lead)/1.391 var(--f-body); color: #fff; }
+.faq-item dd { margin: 24px 0 0; font: 400 var(--fs-body)/1.474 var(--f-body); color: var(--text-secondary); }
+@media (max-width: 799px) { .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+
+/* Join the list form */
+.join-sec { padding-bottom: var(--space-section); scroll-margin-top: 80px; }
+.jform, .jform-done { display: flex; flex-direction: column; gap: 32px; width: min(560px, 100%); margin-inline: auto; }
+.jform-head { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 12px; }
+.field { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field label, .field legend { padding: 0; font: 400 16px/1.5 var(--f-body); color: var(--text-secondary); }
+.field legend { margin-bottom: 8px; }
+.field input[type=text], .field input[type=email], .field select {
+  width: 100%; height: 56px; padding: 12px 0; border: 0; border-bottom: 1px solid #5e5a5e; border-radius: 0;
+  background: transparent; color: #fff; font: 400 19px/28px var(--f-body); outline: none; transition: border-color .2s ease;
+}
+.field input::placeholder { color: #5e5a5e; }
+.field input:focus, .field select:focus { border-bottom-color: #fff; }
+.field select { appearance: none; padding-right: 28px; padding-left: 4px; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 6px center; }
+.field select option { background: #141214; color: #fff; }
+.field.has-error input, .field.has-error select { border-bottom-color: #ff4d8d; }
+.field-error { min-height: 0; font: 400 14px/20px var(--f-body); color: #ff6fa3; }
+.field-error:empty { display: none; }
+.ages-row { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.check { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font: 400 19px/28px var(--f-body); color: #fff; }
+.check input { flex: none; appearance: none; width: 22px; height: 22px; margin: 0; border: 1px solid #767676; border-radius: 2px; background: #fff; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.check input:checked { border-color: var(--pink); background: var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='11' viewBox='0 0 14 11'%3E%3Cpath d='M1.5 5.5l3.5 3.5 7.5-7.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center; }
+.check input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.consent { align-items: flex-start; gap: 14px; min-height: 0; font-size: 16px; line-height: 24px; color: var(--text-secondary); }
+.consent input { margin-top: 1px; }
+.jform-submit { width: 100%; border: 0; cursor: pointer; }
+.jform-submit[disabled] { opacity: .6; cursor: progress; }
+.jform-small { font: 400 14px/20px var(--f-body); color: var(--grey); text-align: center; }
+.jform-small a { text-decoration: underline; text-underline-offset: 2px; }
+.jform-done { align-items: center; text-align: center; gap: 28px; }
+.jform-done .jp-title { white-space: normal; }
+.jform-done:focus { outline: none; }
+.jform[hidden], .jform-done[hidden] { display: none; }
+
+/* Sign-up page footer */
+.jp-footer { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 64px 48px; border-top: 1px solid rgba(255,255,255,.08); text-align: center; }
+.jp-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; }
+.jp-footer-links a { font: 400 16px/24px var(--f-body); color: var(--grey); transition: color .2s ease; }
+.jp-footer-links a:hover { color: #fff; }
+.jp-legal { font: 400 14px/20px var(--f-body); color: #5e5a5e; }
+@media (max-width: 599px) { .jp-footer { padding: 48px 24px; } }
+
+.motion .page-join [data-jp], .motion [data-jp], .motion [data-jp-step], .motion [data-jp-card], .motion [data-jp-faq], .motion [data-jp-field] { visibility: hidden; }
+.motion .bring { background-color: transparent; --trace: 0deg; }
+
+/* ---------- Placeholder for next section ---------- */
+.next-up { display: grid; place-items: center; min-height: 60vh; color: rgba(255,255,255,.35); font: 500 18px/1.4 var(--f-body); border-top: 1px dashed rgba(255,255,255,.08); }

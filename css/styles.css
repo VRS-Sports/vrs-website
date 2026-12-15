@@ -632,3 +632,26 @@ html.page-join { --page: #000; }
 /* Tally sign-up embed: sits where the hand-built fields were; Tally sets the height */
 .tally-wrap { margin-inline: -8px; }
 .tally-wrap iframe { display: block; width: 100%; border: 0; background: transparent; color-scheme: dark; }
+
+/* Landing footer links */
+.site-footer { flex-direction: column; align-items: center; gap: 20px; }
+.site-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; font: 400 14px/20px var(--f-body); color: var(--grey); }
+.site-footer-links a:hover, .jp-footer-links a:hover { color: #fff; }
+
+/* Privacy notice page */
+.legal { max-width: 800px; padding-top: 120px; padding-bottom: 96px; color: var(--text-secondary); font: 400 17px/1.6 var(--f-body); }
+.legal-title { margin: 0; font: 600 clamp(48px, 8vw, 88px)/.95 var(--f-display); letter-spacing: -.03em; color: #fff; }
+.legal-updated { margin: 20px 0 40px; color: var(--grey); font-size: 15px; }
+.legal h2 { margin: 56px 0 16px; font: 600 clamp(26px, 3.4vw, 34px)/1.1 var(--f-display); letter-spacing: -.01em; color: #fff; }
+.legal p, .legal ul { margin: 0 0 16px; }
+.legal ul { padding-left: 1.2em; }
+.legal li { margin-bottom: 8px; }
+.legal li::marker { color: var(--pink); }
+.legal strong { color: #fff; font-weight: 600; }
+.legal a { color: #fff; text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 3px; }
+.legal-table { overflow-x: auto; margin: 8px 0 20px; border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius-md); }
+.legal-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.legal-table th, .legal-table td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,.08); }
+.legal-table th { color: #fff; font-weight: 600; background: rgba(255,255,255,.04); }
+.legal-table tr:last-child td { border-bottom: 0; }
+.legal-table td:first-child { color: #fff; }

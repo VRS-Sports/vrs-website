@@ -628,3 +628,7 @@ html.page-join { --page: #000; }
 
 /* ---------- Placeholder for next section ---------- */
 .next-up { display: grid; place-items: center; min-height: 60vh; color: rgba(255,255,255,.35); font: 500 18px/1.4 var(--f-body); border-top: 1px dashed rgba(255,255,255,.08); }
+
+/* Tally sign-up embed: sits where the hand-built fields were; Tally sets the height */
+.tally-wrap { margin-inline: -8px; }
+.tally-wrap iframe { display: block; width: 100%; border: 0; background: transparent; color-scheme: dark; }

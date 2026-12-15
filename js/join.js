@@ -26,77 +26,7 @@
     lastY = y;
   }, { passive: true });
 
-  /* ---------- Form validation ---------- */
-  const form = $('#jform'), done = $('#jform-done');
-  const fields = {
-    name:     { el: $('#f-name'),     err: $('#e-name') },
-    email:    { el: $('#f-email'),    err: $('#e-email') },
-    postcode: { el: $('#f-postcode'), err: $('#e-postcode') },
-  };
-  const agesSet = $('.ages'), agesErr = $('#e-ages');
-  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  // UK outward code (SW19, SE1, W1A) optionally followed by the inward code (SW19 1AA)
-  const POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?(\s*\d[A-Z]{2})?$/i;
-
-  const rules = {
-    name: v => v.trim() ? '' : 'Please tell us your first name.',
-    email: v => !v.trim() ? 'Please enter your email.' : EMAIL.test(v.trim()) ? '' : 'That email doesn’t look quite right.',
-    postcode: v => !v.trim() ? 'Please enter your postcode area, e.g. SW19.' : POSTCODE.test(v.trim()) ? '' : 'Please enter a UK postcode area, e.g. SW19.',
-  };
-  const setError = (wrap, input, errEl, msg) => {
-    wrap.classList.toggle('has-error', !!msg);
-    errEl.textContent = msg;
-    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-  };
-  const checkField = key => {
-    const f = fields[key];
-    const msg = rules[key](f.el.value);
-    setError(f.el.closest('.field'), f.el, f.err, msg);
-    return !msg;
-  };
-  const checkAges = () => {
-    const ok = $$('input[name=ages]:checked', form).length > 0;
-    setError(agesSet, null, agesErr, ok ? '' : 'Please tick at least one age group.');
-    return ok;
-  };
-
-  // validate on leaving a field; once a field has shown an error, re-check as they type
-  Object.keys(fields).forEach(key => {
-    const el = fields[key].el;
-    el.addEventListener('blur', () => { if (el.value.trim()) checkField(key); });
-    el.addEventListener('input', () => { if (el.closest('.field').classList.contains('has-error')) checkField(key); });
-  });
-  fields.postcode.el.addEventListener('blur', e => { e.target.value = e.target.value.trim().toUpperCase(); });
-  $$('input[name=ages]', form).forEach(cb => cb.addEventListener('change', () => { if (agesSet.classList.contains('has-error')) checkAges(); }));
-
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const results = [checkField('name'), checkField('email'), checkField('postcode'), checkAges()];
-    if (results.includes(false)) {
-      const first = $('.has-error input, .has-error select', form) || $('.ages.has-error input', form);
-      first && first.focus();
-      return;
-    }
-    const data = Object.fromEntries(new FormData(form));
-    data.ages = $$('input[name=ages]:checked', form).map(c => c.value);
-    const btn = $('.jform-submit', form);
-    btn.disabled = true; btn.textContent = 'Joining…';
-    try {
-      // Data capture is still to be decided. When it is, set data-endpoint on the form
-      // (or replace this block) and the details are POSTed as JSON.
-      const endpoint = form.dataset.endpoint;
-      if (endpoint) {
-        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-        if (!res.ok) throw new Error('Request failed');
-      }
-      $('#done-name').textContent = data.firstName.trim();
-      form.hidden = true; done.hidden = false; done.focus();
-      if (window.gsap && !reduce) gsap.from(done.children, { autoAlpha: 0, y: 24, duration: 0.9, ease: 'power2.out', stagger: 0.1 });
-    } catch (err) {
-      btn.disabled = false; btn.textContent = 'Join the list';
-      setError(agesSet, null, agesErr, 'Sorry, something went wrong. Please try again.');
-    }
-  });
+  /* Sign-up form is a Tally embed (see join.html), so no validation here. */
 
   /* ---------- Motion ---------- */
   if (reduce || !window.gsap) {

@@ -44,7 +44,7 @@
         <a href="index.html#how-it-works">How it works</a>
         <a href="index.html#founding-coaches">Founding coaches</a>
         <a href="index.html#how-to-join">How to join</a>
-        <a href="index.html#survey">Survey</a>
+        <a href="https://tally.so/r/e5B9jk?src=website" target="_blank" rel="noopener">Survey</a>
       </div>
       <a class="btn nav-cta" href="#join-form">Join the family</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
@@ -105,64 +105,17 @@
   </dl>
 </section>
 
-<!-- ============ JOIN THE LIST (form) ============
-     Data capture is still to be decided: set the form's action/endpoint later.
-     Until then, a valid submission shows the success message and sends nothing. -->
+<!-- ============ JOIN THE LIST (Tally form, embedded) ============
+     Sign-ups are stored in Tally (form gb5BMN). Edit the questions in Tally, not here. -->
 <section class="jp-section join-sec wrap" id="join-form" aria-labelledby="form-title">
-  <form class="jform" id="jform" novalidate data-endpoint="">
+  <div class="jform" id="jform">
     <div class="jform-head">
       <h2 class="jp-title" id="form-title"><span class="line"><span>Join the list.</span></span></h2>
       <p class="jp-sub trim" data-jp>Free. No catch. No obligation to book.</p>
     </div>
-
-    <div class="field" data-jp-field>
-      <label for="f-name">First name</label>
-      <input id="f-name" name="firstName" type="text" autocomplete="given-name" required aria-describedby="e-name">
-      <p class="field-error" id="e-name" aria-live="polite"></p>
+    <div class="tally-wrap" data-jp-field>
+      <iframe data-tally-src="https://tally.so/embed/gb5BMN?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1&amp;src=website" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Join the VRS list"></iframe>
     </div>
-    <div class="field" data-jp-field>
-      <label for="f-email">Email</label>
-      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
-      <p class="field-error" id="e-email" aria-live="polite"></p>
-    </div>
-    <div class="field" data-jp-field>
-      <label for="f-postcode">Postcode area</label>
-      <input id="f-postcode" name="postcode" type="text" autocomplete="postal-code" placeholder="SW19" required aria-describedby="e-postcode" autocapitalize="characters">
-      <p class="field-error" id="e-postcode" aria-live="polite"></p>
-    </div>
-    <fieldset class="field ages" data-jp-field aria-describedby="e-ages">
-      <legend>Your children’s ages</legend>
-      <div class="ages-row">
-        <label class="check"><input type="checkbox" name="ages" value="5-7"><span>5-7</span></label>
-        <label class="check"><input type="checkbox" name="ages" value="8-10"><span>8-10</span></label>
-        <label class="check"><input type="checkbox" name="ages" value="11-13"><span>11-13</span></label>
-        <label class="check"><input type="checkbox" name="ages" value="14-16"><span>14-16</span></label>
-      </div>
-      <p class="field-error" id="e-ages" aria-live="polite"></p>
-    </fieldset>
-    <div class="field" data-jp-field>
-      <label for="f-source">How did you hear about us? (optional)</label>
-      <select id="f-source" name="source">
-        <option value="">Choose one</option>
-        <option>Friend or family</option>
-        <option>School or club</option>
-        <option>Social media</option>
-        <option>Search</option>
-        <option>Poster or flyer</option>
-        <option>Other</option>
-      </select>
-    </div>
-    <label class="check consent" data-jp-field><input type="checkbox" name="news" value="yes"><span>Email me VRS news, including early booking.</span></label>
-
-    <button class="btn jform-submit" type="submit" data-jp-field>Join the list</button>
-    <p class="jform-small" data-jp-field>We’ll email you to confirm. We’ll only use this to keep you updated. See our <a href="#">privacy notice</a>.</p>
-  </form>
-
-  <div class="jform-done" id="jform-done" hidden tabindex="-1">
-    <p class="eyebrow jp-eyebrow trim">You’re in</p>
-    <h2 class="jp-title">Welcome, <span id="done-name">founding family</span>.</h2>
-    <p class="jp-sub">Check your inbox to confirm your email. Your link to bring three families comes in your welcome email.</p>
-    <a class="btn" href="index.html">Back to the home page</a>
   </div>
 </section>
 
@@ -185,6 +138,10 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  /* Tally embed loader (from Tally's embed code) */
+  var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
+</script>
 <script src="js/join.js"></script>
 </body>
 </html>
